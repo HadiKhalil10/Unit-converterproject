@@ -84,15 +84,15 @@ class _ConversionQuizState extends State<ConversionQuiz> {
     _totalQuestions++;
     final userAnswer = double.tryParse(_answerController.text) ?? 0;
 
-    // Allow small margin of error for floating point calculations
-    final difference = (userAnswer - _correctAnswer).abs();
-    final tolerance = _correctAnswer * 0.01; // 1% tolerance
+    // Round both user answer and correct answer to 2 decimals
+    final roundedUserAnswer = double.parse(userAnswer.toStringAsFixed(2));
+    final roundedCorrectAnswer = double.parse(_correctAnswer.toStringAsFixed(2));
 
-    if (difference <= tolerance) {
+    if (roundedUserAnswer == roundedCorrectAnswer) {
       _score++;
       _feedback = '✅ Correct! Well done!';
     } else {
-      _feedback = '❌ Incorrect. The answer was ${_correctAnswer.toStringAsFixed(2)}';
+      _feedback = '❌ Incorrect. The answer was ${roundedCorrectAnswer.toStringAsFixed(2)}';
     }
 
     setState(() {});

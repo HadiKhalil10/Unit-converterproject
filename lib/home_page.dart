@@ -249,7 +249,7 @@ class _HomePageState extends State<HomePage> {
                                       border: Border.all(color: Colors.grey),
                                       borderRadius: BorderRadius.circular(4),
                                     ),
-                                    child: Text(resultValue.toStringAsFixed(4)),
+                                    child: Text(resultValue.toStringAsFixed(2)),
                                   ),
                                 ),
                                 const SizedBox(width: 10),
@@ -296,7 +296,7 @@ class _HomePageState extends State<HomePage> {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              '${resultValue.toStringAsFixed(4)} $toUnit',
+                              '${resultValue.toStringAsFixed(2)} $toUnit',
                               style: const TextStyle(
                                 fontSize: 20,
                                 fontWeight: FontWeight.bold,
